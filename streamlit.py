@@ -1,7 +1,18 @@
-import streamlit as st
-from chatbot_graph import chatbot
-from langchain_core.messages import HumanMessage
+import os
 import uuid
+from dotenv import load_dotenv
+import streamlit as st
+from langchain_core.messages import HumanMessage
+
+load_dotenv()
+
+try:
+    if not os.getenv("GROQ_API_KEY"):
+        os.environ["GROQ_API_KEY"] = st.secrets.get("GROQ_API_KEY", "")
+except Exception:
+    pass
+
+from chatbot_graph import chatbot
 
 # --- Session Setup ---
 if 'message_history' not in st.session_state:
